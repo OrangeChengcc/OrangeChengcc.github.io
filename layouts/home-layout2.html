@@ -4,9 +4,10 @@
 {{ if and hugo.Data.display.homepage.show_news (gt (len (where .Site.RegularPages "Section" "news")) 0) }}{{ partial "widgets/news_card.html" (dict "page" . "limit" hugo.Data.display.homepage.num_news) }}{{ end }}
 {{ if hugo.Data.display.homepage.show_selected_projects }}
     {{ $projects := where (where .Site.RegularPages "Section" "projects") "Params.selected" true }}
-    {{ if gt (len $projects) 0 }}
-        {{ partial "widgets/project_card.html" (dict "page" . "projects" ($projects.ByDate.Reverse) "title" `<i class="fas fa-star"></i> Selected Projects`) }}
+    {{ if eq (len $projects) 0 }}
+        {{ $projects = where .Site.RegularPages "Section" "projects" }}
     {{ end }}
+    {{ partial "widgets/project_card.html" (dict "page" . "projects" ($projects.ByDate.Reverse) "title" `<i class="fas fa-star"></i> Projects`) }}
 {{ end }}
 {{ if hugo.Data.display.homepage.show_selected_publications }}
     {{ $pubs := where (where .Site.RegularPages "Section" "publications") "Params.selected" true }}
