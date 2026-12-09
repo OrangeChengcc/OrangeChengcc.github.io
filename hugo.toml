@@ -14,5 +14,11 @@ enableRobotsTXT = true
 [outputs]
   home = ["HTML"]
 
+[permalinks]
+  blog = "/:year/:month/:day/:slug"
+
+[uglyURLs]
+  blog = true
+
 [params]
   templateRepository = "https://github.com/luost26/academic-homepage"

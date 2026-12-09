@@ -1,6 +1,7 @@
 ---
 layout: blog_post
 title: 'Acknowledgement'
+slug: acknowledgement
 date: 2026-03-17
 tags:
   - Blog
