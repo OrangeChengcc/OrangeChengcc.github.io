@@ -43,16 +43,34 @@ education:
   position: B.S. in Computer Science
   date: Sep. 2019 - Jul. 2021
 
-# experience:
-# - name: Peking University
-#   logo: /assets/images/badges/PKU_red.png
-#   position: Research Intern
-#   date: Sep. 2019 - Jul. 2021
+experience:
+- name: DeepSeek RL Infra Team
+  logo: /assets/images/badges/deepseek.png
+  position: Core System R&D Engineer
+  date: Apr. 2025 - present
+- name: StepFun System Team
+  logo: /assets/images/badges/stepfun.png
+  position: Research Intern
+  date: June 2024 - Apr. 2025
+- name: ByteDance Seed
+  logo: /assets/images/badges/bytedance.png
+  position: Research Intern
+  date: Aug. 2023 - May 2024
+- name: Sky Lab, UC Berkeley
+  logo: /assets/images/badges/berkeley.png
+  position: Research Intern (remote)
+  date: May 2022 - Feb. 2023
+- name: Alibaba DAMO Academy
+  logo: /assets/images/badges/alibaba.png
+  position: Research Intern
+  date: Sep. 2021 - Apr. 2022
+- name: AI Innovation Center, Peking University
+  logo: /assets/images/badges/pku.png
+  position: Software Engineer Intern
+  date: Sep. 2020 - Mar. 2021
 
-awards:
-- name: Award Name 2
-  date: 2024
-- name: Award Name 1 
-  date: 2021
-- name: A quick brown fox jumps over the lazy dog and runs away award
-  date: 2021
+# awards:
+# - name: Award Name 2
+#   date: 2024
+# - name: Award Name 1
+#   date: 2021
