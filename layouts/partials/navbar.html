@@ -6,10 +6,16 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarResponsive">
             <ul class="navbar-nav ml-auto">
+                {{ $sectionPage := false }}
+                {{ with .Section }}{{ $sectionPage = $.Site.GetPage (printf "/%s" .) }}{{ end }}
                 {{ range hugo.Data.navigation.pages }}
                 {{ if ne .enabled false }}
-                <li class="nav-item{{ if eq .name $.Params.navbar_title }} active{{ end }}">
-                    <a class="nav-link" href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ .name }}</a>
+                {{ $navName := .name }}
+                {{ $navUrl := .url }}
+                {{ $active := eq $navName $.Params.navbar_title }}
+                {{ with $sectionPage }}{{ $active = or $active (eq $navName .Params.navbar_title) }}{{ end }}
+                <li class="nav-item{{ if $active }} active{{ end }}">
+                    <a class="nav-link" href="{{ strings.TrimPrefix "/" $navUrl | relURL }}">{{ $navName }}</a>
                 </li>
                 {{ end }}
                 {{ end }}
