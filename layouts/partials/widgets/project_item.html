@@ -1,0 +1,19 @@
+{{ $page := .page }}
+{{ $item := .item }}
+<div class="row no-gutters{{ if not .hide_bottom_border }} border-bottom border-gray{{ end }}">
+    <div class="col-md-3 col-xl-2 p-md-3">
+        {{ with $item.Params.cover }}{{ $cover := strings.TrimPrefix "/" . | relURL }}<img data-src="{{ $cover }}" alt="{{ $item.Title }}" class="lazy w-100 rounded-sm" src="{{ "assets/images/empty_300x200.png" | relURL }}">{{ else }}<svg class="bubble-visual-hash lazy w-100 rounded-sm" data-bubble-visual-hash="{{ $item.RelPermalink }}" viewBox="0 0 300 200"></svg>{{ end }}
+    </div>
+    <div class="col-md-9 col-xl-10 p-3 pl-md-0">
+        <h5 class="mt-0 mb-1 font-weight-normal">{{ $item.Title }}</h5>
+        {{ with $item.Params.description }}
+        <p class="mt-0 mb-2 small text-muted">{{ . | safeHTML }}</p>
+        {{ else }}
+        {{ with $item.Summary }}<p class="mt-0 mb-2 small text-muted">{{ . | safeHTML }}</p>{{ end }}
+        {{ end }}
+        {{ with $item.Params.tech }}
+        <p class="mt-0 mb-2 small">{{ range . }}<span class="badge badge-light border text-muted mr-1 mb-1">{{ . }}</span>{{ end }}</p>
+        {{ end }}
+        {{ partial "widgets/publication_links.html" $item.Params.links }}
+    </div>
+</div>
