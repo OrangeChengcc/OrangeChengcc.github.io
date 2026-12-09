@@ -1,73 +1,53 @@
-primary_name: "Your Name"
+primary_name: "Lintao Cheng"
 secondary_name: ""
-navbar_name: "Your Name"
+navbar_name: "Lintao Cheng"
 
 positions:
-- name: Title or Position
-- name: Affiliation Name
-  logo: /assets/images/badges/MIT_Social_circle.png  # Logo is optional
+- name: M.S. Student in Software Engineering
+- name: Wuhan University of Technology
+  logo: /assets/images/badges/whut.png  # Logo is optional
 
 
-email: "your@email.com"
+email: "chenglintao@whut.edu.cn"
 # cv_link: link-to-your-cv-file
-gscholar: xFmQpf4AAAAJ  # This is an example, replace it with your own Google Scholar ID
-github: your_github_id
-twitter: your_twitter_id  # Do not include the '@' symbol
+# gscholar: xFmQpf4AAAAJ  # This is an example, replace it with your own Google Scholar ID
+github: OrangeChengcc
+# twitter: your_twitter_id  # Do not include the '@' symbol
 # linkedin: your-linked-in-id
 # orcid: 0000-0000-0000-0000
 
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    A <a href="https://en.wikipedia.org/wiki/Bicolor_cat" target="_blank">bicolor cat</a> is a cat with white fur combined with fur of some other colour, for example solid black, tabby, or colourpointed.
+    I'm <a href="https://github.com/OrangeChengcc" target="_blank">Lintao Cheng (OrangeChengcc)</a>, a full-stack developer based in Wuhan. I'm currently pursuing an M.S. in Software Engineering at the Artificial Intelligence College, Wuhan University of Technology, and previously interned with the iFLYTEK Consumer BG team. I received my B.S. in Animal Science from Southwest University before moving into software engineering.
   </p>
   <p>
-    There are various patterns of a bicolour cat. These range from the Van-patterned (colour on the crown of the head 
-    and the tail only) to a solid colour with a throat locket or medallion. Bicolour coats are found in many cat breeds, 
-    as well as being common in domestic longhair and domestic shorthair cats.
+    My interests lie in AI systems, developer tooling, and turning ideas into practical products. I maintain open-source projects such as <a href="https://github.com/OrangeChengcc/git-daily" target="_blank">git-daily</a>, a Go-based service for discovering GitHub projects through natural-language search and daily recommendations, and <a href="https://github.com/OrangeChengcc/codex-skin" target="_blank">codex-skin</a>, a lightweight macOS customization for Codex.
+  </p>
+  <p>
+    Outside of work, I enjoy exploring new AI tools, building small experiments, and sharing what I learn.
   </p>
 
 portrait_url: /assets/images/photos/portrait.jpg
-portrait_caption: >-
-  Photo by Manja Vitolic on Unsplash (this caption is optional, comment it out to disable).
+portrait_caption: Lintao Cheng
 
 education:
-- name: Massachusetts Institute of Technology
-  logo: /assets/images/badges/MIT_Social_circle.png
-  position: >- 
-    Department of Electrical Engineering and Computer Science <br/>
-    Ph.D. Student
-  date: Sep. 2024 - present
-- name: Peking University
-  logo: /assets/images/badges/PKU_red.png
-  position: B.S. in Computer Science
-  date: Sep. 2019 - Jul. 2021
+- name: Wuhan University of Technology
+  logo: /assets/images/badges/whut.png
+  position: >-
+    Artificial Intelligence College <br/>
+    M.S. in Software Engineering
+  date: Sep. 2025 - present
+- name: Southwest University
+  logo: /assets/images/badges/swu.png
+  position: B.S. in Animal Science
+  date: Sep. 2020 - Jul. 2024
 
 experience:
-- name: DeepSeek RL Infra Team
-  logo: /assets/images/badges/deepseek.png
-  position: Core System R&D Engineer
-  date: Apr. 2025 - present
-- name: StepFun System Team
-  logo: /assets/images/badges/stepfun.png
-  position: Research Intern
-  date: June 2024 - Apr. 2025
-- name: ByteDance Seed
-  logo: /assets/images/badges/bytedance.png
-  position: Research Intern
-  date: Aug. 2023 - May 2024
-- name: Sky Lab, UC Berkeley
-  logo: /assets/images/badges/berkeley.png
-  position: Research Intern (remote)
-  date: May 2022 - Feb. 2023
-- name: Alibaba DAMO Academy
-  logo: /assets/images/badges/alibaba.png
-  position: Research Intern
-  date: Sep. 2021 - Apr. 2022
-- name: AI Innovation Center, Peking University
-  logo: /assets/images/badges/pku.png
-  position: Software Engineer Intern
-  date: Sep. 2020 - Mar. 2021
+- name: iFLYTEK Consumer BG
+  logo: /assets/images/badges/iflytek.png
+  position: Intern
+  date: June 2026 - Oct. 2026
 
 # awards:
 # - name: Award Name 2
