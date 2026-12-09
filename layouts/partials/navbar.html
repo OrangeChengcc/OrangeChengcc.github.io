@@ -7,9 +7,11 @@
         <div class="collapse navbar-collapse" id="navbarResponsive">
             <ul class="navbar-nav ml-auto">
                 {{ range hugo.Data.navigation.pages }}
+                {{ if ne .enabled false }}
                 <li class="nav-item{{ if eq .name $.Params.navbar_title }} active{{ end }}">
                     <a class="nav-link" href="{{ strings.TrimPrefix "/" .url | relURL }}">{{ .name }}</a>
                 </li>
+                {{ end }}
                 {{ end }}
             </ul>
         </div>
