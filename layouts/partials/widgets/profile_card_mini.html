@@ -1,0 +1,29 @@
+<div class="row sticky-top" style="top: 80px">
+    <div class="col">
+        <div class="card border-0 shadow-sm bg-white">
+            <div class="card-body px-4 pt-4 pb-3">
+                <div class="row">
+                    <div class="col">
+                        {{ with hugo.Data.profile.portrait_url }}
+                        {{ $portrait := strings.TrimPrefix "/" . | relURL }}
+                        <div class="figure d-none d-md-block">
+                            <img src="{{ $portrait }}" class="figure-img img-fluid" data-toggle="tooltip" data-placement="top" title="{{ hugo.Data.profile.portrait_caption }}">
+                        </div>
+                        <div class="mb-3 d-md-none text-center">
+                            <img src="{{ $portrait }}" class="rounded-circle" style="max-width: 50%;" alt="Portrait">
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                <div class="row"><div class="col text-center h4">{{ hugo.Data.profile.primary_name }}</div></div>
+                <div class="row small"><div class="col text-center">{{ range hugo.Data.profile.positions }}{{ .name }}<br/>{{ end }}</div></div>
+                <div class="row small"><div class="col text-center"><a class="email-text" href="mailto:{{ hugo.Data.profile.email }}">{{ replace hugo.Data.profile.email "@" "(at)" }}</a></div></div>
+                <div class="row pt-2">
+                    <div class="col text-center h4">
+                        {{ partial "widgets/social_links.html" (dict "page" . "iconsOnly" true) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

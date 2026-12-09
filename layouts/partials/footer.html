@@ -1,0 +1,12 @@
+<footer class="footer flex-shrink-0 border-top py-2 mt-5 bg-white small">
+    <div class="{{ with .Params.container_class }}{{ . }}{{ else }}container-lg{{ end }}">
+        <div class="row my-3">
+            <div class="col-6">
+                <div class="text-muted"><i>Last updated: {{ now.Format "Jan 2006" }}</i></div>
+            </div>
+            <div class="col-6">
+                <div class="text-right text-muted">{{ hugo.Data.display.footer_text | safeHTML }}</div>
+            </div>
+        </div>
+    </div>
+</footer>

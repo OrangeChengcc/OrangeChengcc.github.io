@@ -1,0 +1,22 @@
+{{- $links := . -}}
+{{- with $links }}
+<p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
+    {{- if reflect.IsMap . -}}
+        {{- range $label, $link := . -}}
+            {{- if reflect.IsMap $link -}}
+                <a target="{{ $link.target | default "_blank" }}" href="{{ $link.url }}">[{{ $label }}]</a>
+            {{- else -}}
+                <a target="_blank" href="{{ $link }}">[{{ $label }}]</a>
+            {{- end -}}
+        {{- end -}}
+    {{- else -}}
+        {{- range . -}}
+            {{- if reflect.IsMap . -}}
+                <a target="{{ .target | default "_blank" }}" href="{{ .url }}">[{{ .label }}]</a>
+            {{- else -}}
+                <a target="_blank" href="{{ . }}">[{{ . }}]</a>
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+</p>
+{{- end -}}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ $pages := where .Site.RegularPages "Section" "publications" }}
+{{ $years := $pages.ByDate.Reverse.GroupByDate "2006" }}
+<div class="row">
+    <div class="col-12 col-lg-10">
+        {{ range $year := $years }}
+        <h2 class="pt-4" id="year-{{ $year.Key }}">{{ $year.Key }}</h2>
+        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+            {{ range $index, $item := $year.Pages }}{{ partial "widgets/publication_item.html" (dict "page" $ "item" $item "hide_bottom_border" (eq (add $index 1) (len $year.Pages)) "first" (eq $index 0) "last" (eq (add $index 1) (len $year.Pages))) }}{{ end }}
+        </div>
+        {{ end }}
+    </div>
+    <div class="col-2 d-none d-lg-block">
+        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
+            {{ range $year := $years }}<a class="nav-link d-block" href="#year-{{ $year.Key }}">{{ $year.Key }}</a>{{ end }}
+        </div>
+    </div>
+</div>
+{{ end }}

@@ -1,0 +1,11 @@
+{{ $page := .page }}
+{{ $profile := hugo.Data.profile }}
+{{ if not .iconsOnly }}<a class="pr-3" href="mailto:{{ $profile.email }}"><i class="fas fa-at"></i> <span class="email-text">{{ replace $profile.email "@" "(at)" }}</span></a>{{ end }}
+{{ with $profile.gscholar }}
+    {{ $url := . }}{{ if not (in . "scholar.google") }}{{ $url = printf "https://scholar.google.com/citations?user=%s" . }}{{ end }}
+    <a class="{{ if not $.iconsOnly }}pr-3 {{ end }}no-break" target="_blank" href="{{ $url }}"><i class="fab fa-google-scholar"></i>{{ if not $.iconsOnly }} Google Scholar{{ end }}</a>
+{{ end }}
+{{ with $profile.github }}<a class="{{ if not $.iconsOnly }}pr-3 {{ end }}no-break" target="_blank" href="https://github.com/{{ . }}"><i class="fab fa-github"></i>{{ if not $.iconsOnly }} GitHub{{ end }}</a>{{ end }}
+{{ with $profile.twitter }}<a class="{{ if not $.iconsOnly }}pr-3 {{ end }}no-break" target="_blank" href="https://twitter.com/{{ . }}"><i class="fab fa-twitter"></i>{{ if not $.iconsOnly }} Twitter{{ end }}</a>{{ end }}
+{{ with $profile.linkedin }}<a class="{{ if not $.iconsOnly }}pr-3 {{ end }}no-break" target="_blank" href="https://www.linkedin.com/in/{{ . }}"><i class="fab fa-linkedin"></i>{{ if not $.iconsOnly }} LinkedIn{{ end }}</a>{{ end }}
+{{ with $profile.orcid }}<a class="{{ if not $.iconsOnly }}pr-3 {{ end }}no-break" target="_blank" href="https://orcid.org/{{ . }}"><i class="fab fa-orcid"></i>{{ if not $.iconsOnly }} ORCID{{ end }}</a>{{ end }}

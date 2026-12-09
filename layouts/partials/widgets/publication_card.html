@@ -1,0 +1,6 @@
+{{ $page := .page }}
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
+    <h6 class="border-bottom border-gray p-3 mb-0">{{ .title | safeHTML }} <a href="{{ "publications" | relURL }}">(view all <i class="fas fa-angle-double-right"></i>)</a></h6>
+    {{ range $index, $item := .publications }}{{ partial "widgets/publication_item.html" (dict "page" $page "item" $item "first" (eq $index 0) "last" (eq (add $index 1) (len $.publications)) "hide_bottom_border" false) }}{{ end }}
+    <h6 class="d-block p-3 mt-0 text-right"><a href="{{ "publications" | relURL }}">All publications <i class="fas fa-angle-double-right"></i></a></h6>
+</div>

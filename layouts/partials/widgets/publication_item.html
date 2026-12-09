@@ -1,0 +1,27 @@
+{{ $page := .page }}
+{{ $item := .item }}
+<div class="d-none d-md-block">
+    <div class="row no-gutters{{ if not .hide_bottom_border }} border-bottom{{ end }} border-gray">
+        <div class="col-md-3 col-xl-2 mb-md-0 p-md-3">
+            {{ with $item.Params.cover }}{{ $cover := strings.TrimPrefix "/" . | relURL }}<img data-src="{{ $cover }}" alt="{{ $item.Title }}" class="lazy w-100 rounded-sm" src="{{ "assets/images/empty_300x200.png" | relURL }}">{{ else }}<svg class="bubble-visual-hash lazy w-100 rounded-sm" data-bubble-visual-hash="{{ $item.RelPermalink }}" viewBox="0 0 300 200"></svg>{{ end }}
+        </div>
+        <div class="col-md-9 col-xl-10 p-3 pl-md-0">
+            <h5 class="mt-0 mb-1 font-weight-normal">{{ $item.Title }}</h5>
+            <p class="mt-0 mb-0 small">{{ partial "widgets/author_list.html" (dict "page" $page "authors" $item.Params.authors) }}</p>
+            <p class="mt-0 mb-0 small">{{ $item.Params.pub_pre | safeHTML }}<i>{{ $item.Params.pub }}</i>{{ $item.Params.pub_post | safeHTML }} {{ $item.Params.pub_date }} {{ $item.Params.pub_last | safeHTML }} <span data-semantic-scholar-id="{{ $item.Params.semantic_scholar_id }}"></span></p>
+            <p class="mt-0 mb-0 small text-muted">{{ $item.Params.abstract | safeHTML }}</p>
+            {{ partial "widgets/publication_links.html" $item.Params.links }}
+        </div>
+    </div>
+</div>
+<div class="row no-gutters d-md-none{{ if not .hide_bottom_border }} border-bottom{{ end }} border-gray{{ if .first }} rounded-xl-top{{ end }}{{ if .last }} rounded-xl-bottom{{ end }}{{ if $item.Params.cover }} lazy{{ end }}"{{ with $item.Params.cover }} data-src="{{ strings.TrimPrefix "/" . | relURL }}"{{ end }}>
+    <div class="w-100{{ if .first }} rounded-xl-top{{ end }}{{ if .last }} rounded-xl-bottom{{ end }}" style="background-color: rgba(255,255,255,0.9);">
+        <div class="d-flex align-items-start flex-column py-3 px-4"><div class="mb-auto"></div><div>
+            <h5 class="mt-0 mb-1 font-weight-normal">{{ $item.Title }}</h5>
+            <p class="mt-0 mb-0 small">{{ partial "widgets/author_list.html" (dict "page" $page "authors" $item.Params.authors) }}</p>
+            <p class="mt-0 mb-0 small">{{ $item.Params.pub_pre | safeHTML }}<i>{{ $item.Params.pub }}</i>{{ $item.Params.pub_post | safeHTML }} {{ $item.Params.pub_date }} {{ $item.Params.pub_last | safeHTML }} <span data-semantic-scholar-id="{{ $item.Params.semantic_scholar_id }}"></span></p>
+            <p class="mt-0 mb-0 small text-muted">{{ $item.Params.abstract | safeHTML }}</p>
+            {{ partial "widgets/publication_links.html" $item.Params.links }}
+        </div></div>
+    </div>
+</div>

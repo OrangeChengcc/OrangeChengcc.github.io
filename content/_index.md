@@ -1,0 +1,5 @@
+---
+layout: home
+title: Homepage
+navbar_title: Home
+---

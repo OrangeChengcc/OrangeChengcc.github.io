@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="row">
+    <div class="col-lg-3 col-md-4">
+        {{ partial "widgets/profile_card_mini.html" . }}
+    </div>
+    <div class="col-lg-9 col-md-8">
+        {{ partial "widgets/profile_card_bio_only.html" . }}
+        {{ partial "widgets/debug_repo_name.html" . }}
+        {{ partial "widgets/debug_url.html" . }}
+
+        {{ if hugo.Data.display.homepage.show_experience }}
+            {{ partial "widgets/experience_card.html" . }}
+        {{ end }}
+        {{ if and hugo.Data.display.homepage.show_news (gt (len (where .Site.RegularPages "Section" "news")) 0) }}
+            {{ partial "widgets/news_card.html" (dict "page" . "limit" hugo.Data.display.homepage.num_news) }}
+        {{ end }}
+        {{ if hugo.Data.display.homepage.show_selected_publications }}
+            {{ $pubs := where (where .Site.RegularPages "Section" "publications") "Params.selected" true }}
+            {{ partial "widgets/publication_card.html" (dict "page" . "publications" ($pubs.ByDate.Reverse) "title" `<i class="fas fa-star"></i> Selected Publications`) }}
+        {{ end }}
+    </div>
+</div>
+{{ end }}

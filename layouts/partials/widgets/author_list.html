@@ -1,0 +1,29 @@
+{{ $page := .page }}
+{{ $authors := .authors }}
+{{ $hasEq := false }}
+{{ $hasCorresponding := false }}
+{{ range $index, $raw := $authors }}
+    {{ $key := $raw }}
+    {{ $mark := "" }}
+    {{ if or (hasSuffix $raw "*#") (hasSuffix $raw "#*") }}
+        {{ $key = replace (replace $raw "#*" "") "*#" "" }}
+        {{ $mark = "*<sup>#</sup>" }}
+        {{ $hasEq = true }}
+        {{ $hasCorresponding = true }}
+    {{ else if hasSuffix $raw "*" }}
+        {{ $key = strings.TrimSuffix "*" $raw }}
+        {{ $mark = "*" }}
+        {{ $hasEq = true }}
+    {{ else if hasSuffix $raw "#" }}
+        {{ $key = strings.TrimSuffix "#" $raw }}
+        {{ $mark = "<sup>#</sup>" }}
+        {{ $hasCorresponding = true }}
+    {{ end }}
+    {{ $info := index hugo.Data.authors $key }}
+    {{ $name := $key }}
+    {{ with $info }}{{ with .name }}{{ $name = . }}{{ end }}{{ end }}
+    {{ $content := printf "%s%s" $name $mark }}
+    {{ if $info.bold }}{{ $content = printf "<strong>%s</strong>" $content }}{{ end }}
+    {{ if $info.url }}<a class="text-body" target="_blank" href="{{ $info.url }}">{{ $content | safeHTML }}</a>{{ else }}<span class="text-body">{{ $content | safeHTML }}</span>{{ end }}{{ if lt (add $index 1) (len $authors) }}, {{ end }}
+{{ end }}
+{{ if or $hasEq $hasCorresponding }}<mark>({{ if $hasEq }}* <i> equal contribution</i>{{ end }}{{ if and $hasEq $hasCorresponding }}, {{ end }}{{ if $hasCorresponding }}<sup>#</sup> <i> corresponding author</i>{{ end }})</mark>{{ end }}

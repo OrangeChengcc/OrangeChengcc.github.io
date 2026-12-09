@@ -1,0 +1,22 @@
+<div class="row">
+    <div class="col">
+        <div class="card border-0 shadow-sm bg-white">
+            <div class="card-body p-5">
+                <div class="row"><div class="col">
+                    {{ with hugo.Data.profile.portrait_url }}
+                    {{ $portrait := strings.TrimPrefix "/" . | relURL }}
+                    <div class="figure float-right ml-4 mb-4 d-none d-md-block">
+                        <img src="{{ $portrait }}" class="figure-img img-fluid img-thumbnail" style="height: 200px;" data-toggle="tooltip" data-placement="top" title="{{ hugo.Data.profile.portrait_caption }}">
+                    </div>
+                    {{ end }}
+                    <div class="d-flex"><div class="h1 font-weight-normal">{{ hugo.Data.profile.primary_name }} <small>{{ hugo.Data.profile.secondary_name }}</small></div>{{ with hugo.Data.profile.portrait_url }}{{ $portrait := strings.TrimPrefix "/" . | relURL }}<div class="ml-auto d-md-none"><a target="_blank" href="{{ $portrait }}"><img src="{{ $portrait }}" class="rounded-circle" style="height: 48px;" alt="Portrait"></a></div>{{ end }}</div>
+                    <div class="text-profile-position">{{ range hugo.Data.profile.positions }}{{ with .logo }}{{ $logo := strings.TrimPrefix "/" . | relURL }}<img src="{{ $logo }}" alt="Logo" class="inline-badge"/>{{ end }}{{ .name }}<br/>{{ end }}</div>
+                    <div class="text-profile-bio mt-3"{{ if hugo.Data.profile.short_bio_text_justify }} style="text-align: justify;"{{ end }}>{{ hugo.Data.profile.short_bio | safeHTML }}</div>
+                    {{ with hugo.Data.profile.cv_link }}<a target="_blank" href="{{ . }}"><i class="fas fa-file-alt"></i> Curriculum Vitae</a><br/>{{ end }}
+                </div></div>
+                <hr/>
+                <div class="row"><div class="col">{{ partial "widgets/social_links.html" (dict "page" . "iconsOnly" false) }}</div></div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+baseURL = "https://www.orangecc.space/"
+locale = "en-US"
+defaultContentLanguage = "en"
+disableKinds = ["taxonomy", "term"]
+title = "Academic Homepage"
+enableRobotsTXT = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[outputs]
+  home = ["HTML"]
+
+[params]
+  templateRepository = "https://github.com/luost26/academic-homepage"

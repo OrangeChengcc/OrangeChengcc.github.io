@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ $pages := where .Site.RegularPages "Section" "showcase" }}
+{{ $pages = where $pages "Params.show" true }}
+{{ $pages = $pages.ByDate.Reverse }}
+{{ range $groupName := slice "" "Cats" }}
+    {{ $groupCount := 0 }}
+    {{ if $groupName }}{{ $groupCount = len (where $pages "Params.group" $groupName) }}{{ else }}{{ range $pages }}{{ if not .Params.group }}{{ $groupCount = add $groupCount 1 }}{{ end }}{{ end }}{{ end }}
+    {{ if gt $groupCount 0 }}
+    <h1>{{ $groupName }}</h1>
+    <div class="row grid mb-4"><div class="grid-sizer col-1"></div>
+        {{ range $item := $pages }}
+            {{ if or (and (not $groupName) (not $item.Params.group)) (and $groupName (eq $item.Params.group $groupName)) }}
+                {{ $width := int $item.Params.width }}
+                {{ $widthSM := 6 }}{{ $widthXS := 6 }}
+                {{ if ge $width 6 }}{{ $widthSM = 12 }}{{ $widthXS = 12 }}{{ else if lt $width 2 }}{{ $widthSM = mul $width 2 }}{{ $widthXS = mul $width 2 }}{{ end }}
+                <div class="p-2 grid-item col-md-{{ $width }} col-sm-{{ $widthSM }} col-{{ $widthXS }}">
+                    <div class="{{ if ne (printf "%v" $item.Params.class) "" }}{{ $item.Params.class }}{{ else }}card border-0 shadow-sm bg-white{{ end }}">
+                        {{ if eq $item.Params.component "education" }}{{ partial "widgets/showcase_education.html" . }}{{ else if $item.Params.images }}{{ partial "widgets/carousel.html" (dict "id" $item.File.ContentBaseName "images" $item.Params.images "height" $item.Params.height) }}{{ else }}{{ $item.Content }}{{ end }}
+                    </div>
+                </div>
+            {{ end }}
+        {{ end }}
+    </div>
+    {{ end }}
+{{ end }}
+{{ end }}
