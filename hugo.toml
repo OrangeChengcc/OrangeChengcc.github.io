@@ -1,5 +1,6 @@
 baseURL = "https://www.orangecc.space/"
 locale = "en-US"
+timeZone = "Asia/Shanghai"
 defaultContentLanguage = "en"
 disableKinds = ["taxonomy", "term"]
 title = "Academic Homepage"
