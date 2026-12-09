@@ -25,7 +25,7 @@
                         <h6>Experience</h6>
                         <ul class="list-unstyled mb-1">
                             {{ range . }}
-                            <li class="media mb-1"><img src="{{ strings.TrimPrefix "/" .logo | relURL }}" alt="{{ .name }}" style="width: 18px;" class="mr-1 mt-1"><div class="media-body"><div>{{ .name }}</div><div class="small">{{ .dept }}</div><div class="small d-flex"><div>{{ .position | safeHTML }}</div><div class="mt-auto ml-auto no-break"><em>{{ .date }}</em></div></div></div></li>
+                            <li class="media mb-1"><img src="{{ strings.TrimPrefix "/" .logo | relURL }}" alt="{{ .name }}" style="width: 18px;" class="mr-1 mt-1"><div class="media-body"><div>{{ .name }}</div>{{ with .dept }}<div class="small">{{ . }}</div>{{ end }}<div class="small d-flex"><div>{{ .position | safeHTML }}</div><div class="mt-auto ml-auto no-break"><em>{{ .date }}</em></div></div></div></li>
                             {{ end }}
                         </ul>
                     </div></div>
