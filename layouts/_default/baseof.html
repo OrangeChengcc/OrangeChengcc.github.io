@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ "assets/css/blog.css" | relURL }}">
     {{ end }}
+    {{ partial "theme/head.html" . }}
 </head>
 <body class="bg-light d-flex flex-column min-vh-100"{{ with .Params.body_attr }} {{ . | safeHTMLAttr }}{{ end }}>
     {{ partial "navbar.html" . }}

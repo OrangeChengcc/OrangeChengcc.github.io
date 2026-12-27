@@ -1,0 +1,343 @@
+html {
+    background-color: var(--theme-bg);
+}
+
+body,
+body.bg-light {
+    background-color: var(--theme-bg) !important;
+    color: var(--theme-text);
+}
+
+a {
+    color: var(--theme-link);
+}
+
+a:hover {
+    color: var(--theme-link-hover);
+}
+
+::selection {
+    background-color: var(--theme-selection-bg);
+}
+
+.bg-white {
+    background-color: var(--theme-surface) !important;
+}
+
+.text-muted {
+    color: var(--theme-muted) !important;
+}
+
+.text-dark,
+.text-body {
+    color: var(--theme-text) !important;
+}
+
+.card {
+    border-color: var(--theme-border);
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+}
+
+.card-header,
+.card-footer {
+    border-color: var(--theme-border-soft);
+    background-color: var(--theme-surface-subtle);
+}
+
+.shadow-sm {
+    box-shadow: var(--theme-shadow) !important;
+}
+
+.border,
+.border-top,
+.border-right,
+.border-bottom,
+.border-left {
+    border-color: var(--theme-border) !important;
+}
+
+hr {
+    border-color: var(--theme-border-soft);
+}
+
+.img-thumbnail {
+    border-color: var(--theme-border);
+    background-color: var(--theme-surface);
+}
+
+.badge-light {
+    background-color: var(--theme-surface-hover);
+    color: var(--theme-text);
+}
+
+.nav-pills .nav-link {
+    color: var(--theme-muted);
+}
+
+.nav-pills .nav-link:hover,
+.nav-pills .nav-link:focus {
+    background-color: var(--theme-surface-hover);
+    color: var(--theme-text);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+    background-color: var(--theme-link);
+    color: #ffffff;
+}
+
+.site-navbar {
+    border-bottom: 1px solid var(--theme-border-soft);
+    background-color: var(--theme-navbar-bg) !important;
+}
+
+.site-navbar.navbar-light .navbar-brand,
+.site-navbar.navbar-light .navbar-brand:hover,
+.site-navbar.navbar-light .navbar-brand:focus {
+    color: var(--theme-text);
+}
+
+.site-navbar.navbar-light .navbar-nav .nav-link {
+    color: var(--theme-muted);
+}
+
+.site-navbar.navbar-light .navbar-nav .nav-link:hover,
+.site-navbar.navbar-light .navbar-nav .nav-link:focus,
+.site-navbar.navbar-light .navbar-nav .active > .nav-link {
+    color: var(--theme-text);
+}
+
+.site-navbar.navbar-light .navbar-toggler {
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+}
+
+.footer {
+    border-color: var(--theme-border-soft) !important;
+    background-color: var(--theme-surface) !important;
+}
+
+.blog-content h1,
+.blog-content h2 {
+    border-bottom-color: var(--theme-border-soft);
+}
+
+.blog-content blockquote {
+    border-left-color: var(--theme-border);
+    color: var(--theme-muted);
+}
+
+.blog-content table th,
+.blog-content table td {
+    border-color: var(--theme-border);
+}
+
+.blog-content table th {
+    background-color: var(--theme-surface-subtle);
+}
+
+.blog-toc-nav {
+    border-left-color: var(--theme-border-soft);
+}
+
+.blog-toc-title {
+    color: var(--theme-muted);
+}
+
+.blog-toc-list a {
+    color: var(--theme-muted);
+}
+
+.blog-toc-list a:hover,
+.blog-toc-list a.toc-active {
+    color: var(--theme-text);
+}
+
+code {
+    padding: 0.1em 0.3em;
+    border-radius: 0.25rem;
+    background-color: var(--theme-inline-code-bg);
+    color: var(--theme-inline-code-text);
+}
+
+pre,
+pre[class*="language-"] {
+    border: 1px solid var(--theme-code-border);
+    border-radius: 0.5rem;
+    background-color: var(--theme-code-bg);
+    color: var(--theme-code-text);
+    text-shadow: none;
+}
+
+pre code,
+pre[class*="language-"] code {
+    padding: 0;
+    background-color: transparent;
+    color: inherit;
+}
+
+.chroma {
+    background-color: var(--theme-code-bg);
+    color: var(--theme-code-text);
+}
+
+.chroma .err {
+    background-color: transparent;
+    color: var(--syntax-keyword);
+}
+
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf,
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+    color: var(--syntax-comment);
+}
+
+.chroma .k,
+.chroma .kd,
+.chroma .kn,
+.chroma .kr,
+.chroma .kt,
+.chroma .nt,
+.token.keyword,
+.token.atrule,
+.token.attr-value {
+    color: var(--syntax-keyword);
+}
+
+.chroma .kc,
+.chroma .kp,
+.chroma .no,
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo,
+.token.boolean,
+.token.number {
+    color: var(--syntax-constant);
+}
+
+.chroma .na,
+.chroma .nc,
+.chroma .nn,
+.chroma .nx,
+.chroma .py,
+.chroma .p,
+.token.punctuation {
+    color: var(--theme-code-text);
+}
+
+.chroma .nb,
+.chroma .bp,
+.chroma .nf,
+.chroma .fm,
+.token.function,
+.token.class-name,
+.token.builtin {
+    color: var(--syntax-function);
+}
+
+.chroma .nv,
+.chroma .vc,
+.chroma .vg,
+.chroma .vi,
+.chroma .vm,
+.token.variable,
+.token.property,
+.token.tag,
+.token.symbol,
+.token.regex,
+.token.important {
+    color: var(--syntax-variable);
+}
+
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .s1,
+.chroma .ss,
+.token.string,
+.token.char,
+.token.selector,
+.token.attr-name {
+    color: var(--syntax-string);
+}
+
+.chroma .o,
+.chroma .ow,
+.chroma .or,
+.token.operator,
+.token.entity,
+.token.url {
+    color: var(--syntax-operator);
+    background: transparent;
+}
+
+.chroma .gd,
+.token.deleted {
+    background-color: var(--syntax-deleted-bg);
+    color: var(--syntax-deleted);
+}
+
+.chroma .gi,
+.token.inserted {
+    background-color: var(--syntax-inserted-bg);
+    color: var(--syntax-inserted);
+}
+
+.chroma .hl {
+    background-color: var(--syntax-line-highlight);
+}
+
+.chroma .lnt,
+.chroma .ln {
+    color: var(--theme-muted);
+}
+
+.chroma .ge {
+    font-style: italic;
+}
+
+.chroma .gs {
+    font-weight: 700;
+}
+
+.chroma .gl {
+    text-decoration: underline;
+}
+
+[data-theme="dark"] .row > .w-100[style*="background-color"] {
+    background-color: var(--theme-surface) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body,
+    .site-navbar,
+    .card,
+    .footer,
+    .bg-white,
+    .badge-light,
+    .blog-toc-list a {
+        transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+}

@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5 shadow-sm">
+<nav class="navbar navbar-expand-sm navbar-light site-navbar fixed-top mb-5 shadow-sm">
     <div class="{{ with .Params.container_class }}{{ . }}{{ else }}container-lg{{ end }}">
         <a class="navbar-brand"><strong>{{ hugo.Data.profile.navbar_name }}</strong></a>
         <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,5 +21,6 @@
                 {{ end }}
             </ul>
         </div>
+        {{ partial "theme/toggle.html" . }}
     </div>
 </nav>

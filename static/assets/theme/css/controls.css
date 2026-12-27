@@ -1,0 +1,83 @@
+.site-navbar .navbar-brand {
+    order: 0;
+}
+
+.site-navbar .theme-toggle {
+    order: 1;
+    margin-left: auto;
+}
+
+.site-navbar .navbar-toggler {
+    order: 2;
+    margin-left: 0.5rem;
+}
+
+.site-navbar .navbar-collapse {
+    order: 3;
+    flex-basis: 100%;
+}
+
+@media (min-width: 576px) {
+    .site-navbar .navbar-collapse {
+        order: 1;
+        flex: 1 1 auto;
+    }
+
+    .site-navbar .theme-toggle {
+        order: 2;
+        margin-left: 0.5rem;
+    }
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--theme-control-bg);
+    color: var(--theme-text);
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--theme-control-hover);
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--theme-focus);
+    outline-offset: 3px;
+}
+
+.theme-toggle svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle__icon--sun,
+:root[data-theme="dark"] .theme-toggle__icon--moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--sun {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+        transition: none;
+    }
+}

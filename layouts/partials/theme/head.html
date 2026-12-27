@@ -1,0 +1,32 @@
+<meta name="theme-color" content="#f8f9fa">
+<script>
+    (function () {
+        var root = document.documentElement;
+        var storageKey = "orangecc-theme";
+        var storedTheme = null;
+
+        root.dataset.themeStorageKey = storageKey;
+
+        try {
+            storedTheme = window.localStorage.getItem(storageKey);
+        } catch (error) {
+            storedTheme = null;
+        }
+
+        var theme = storedTheme === "light" || storedTheme === "dark"
+            ? storedTheme
+            : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+        root.dataset.theme = theme;
+
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+            meta.setAttribute("content", theme === "dark" ? "#0b0c0e" : "#f8f9fa");
+        }
+    })();
+</script>
+<link rel="stylesheet" href="{{ "assets/theme/css/tokens.css" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/theme/css/controls.css" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/theme/css/site-adapter.css" | relURL }}">
+<script defer src="{{ "assets/theme/js/theme-controller.js" | relURL }}"></script>
+<noscript><style>.theme-toggle { display: none !important; }</style></noscript>
