@@ -19,13 +19,13 @@ github: OrangeChengcc
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    I'm <a href="https://github.com/OrangeChengcc" target="_blank">Lintao Cheng (OrangeChengcc)</a>, a full-stack developer based in Wuhan. I'm currently pursuing an M.S. in Software Engineering at the Artificial Intelligence College, Wuhan University of Technology, and previously interned with the iFLYTEK Consumer BG team. I received my B.S. in Animal Science from Southwest University before moving into software engineering.
+    I'm <a href="https://github.com/OrangeChengcc" target="_blank">Lintao Cheng (OrangeChengcc)</a>, a software engineer based in Wuhan. I'm currently pursuing an M.S. in Software Engineering at the Artificial Intelligence College, Wuhan University of Technology, and previously interned with the iFLYTEK Consumer BG team.
   </p>
   <p>
-    My interests lie in AI systems, developer tooling, and turning ideas into practical products. I maintain open-source projects such as <a href="https://github.com/OrangeChengcc/git-daily" target="_blank">git-daily</a>, a Go-based service for discovering GitHub projects through natural-language search and daily recommendations, and <a href="https://github.com/OrangeChengcc/codex-skin" target="_blank">codex-skin</a>, a lightweight macOS customization for Codex.
+    I'm building depth in AI infrastructure, with a particular interest in GPU scheduling, cluster resource management, and efficient execution of AI workloads. I care about how compute is allocated, how utilization and latency trade off, and how scheduling decisions affect reliability at scale.
   </p>
   <p>
-    Outside of work, I enjoy exploring new AI tools, building small experiments, and sharing what I learn.
+    My background spans backend and full-stack development. I maintain open-source projects such as <a href="https://github.com/OrangeChengcc/git-daily" target="_blank">git-daily</a>, a Go-based service for natural-language GitHub discovery and daily recommendations, and <a href="https://github.com/OrangeChengcc/codex-skin" target="_blank">codex-skin</a>, a lightweight macOS customization for Codex. I'm looking to bring this engineering experience to AI Infra teams working on GPU scheduling and compute efficiency.
   </p>
 
 portrait_url: /assets/images/photos/portrait.jpg
