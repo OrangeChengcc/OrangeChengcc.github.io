@@ -7,6 +7,8 @@ LABEL="com.orangecc.magpie-usage-sync"
 PLIST_DIR="$HOME/Library/LaunchAgents"
 PLIST_FILE="$PLIST_DIR/$LABEL.plist"
 LOG_FILE="$HOME/Library/Logs/magpie-usage-sync.log"
+LAUNCHER_DIR="$HOME/Library/Application Support/MagpieUsageSync"
+LAUNCHER_FILE="$LAUNCHER_DIR/Magpie Usage Sync"
 HOUR="${1:-12}"
 MINUTE="${2:-0}"
 
@@ -29,7 +31,7 @@ MINUTE=$((10#$MINUTE))
     exit 1
 }
 
-mkdir -p "$PLIST_DIR" "$(dirname "$LOG_FILE")"
+mkdir -p "$PLIST_DIR" "$(dirname "$LOG_FILE")" "$LAUNCHER_DIR"
 
 xml_escape() {
     printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
@@ -38,6 +40,15 @@ xml_escape() {
 REPO_ROOT_XML="$(xml_escape "$REPO_ROOT")"
 HOME_XML="$(xml_escape "$HOME")"
 LOG_FILE_XML="$(xml_escape "$LOG_FILE")"
+LAUNCHER_FILE_XML="$(xml_escape "$LAUNCHER_FILE")"
+REPO_ROOT_SHELL="$(printf '%q' "$REPO_ROOT")"
+
+cat > "$LAUNCHER_FILE" <<EOF
+#!/bin/bash
+exec /bin/bash ${REPO_ROOT_SHELL}/scripts/sync-magpie-usage.sh "\$@"
+EOF
+
+chmod 755 "$LAUNCHER_FILE"
 
 cat > "$PLIST_FILE" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -48,8 +59,7 @@ cat > "$PLIST_FILE" <<EOF
     <string>${LABEL}</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/bin/bash</string>
-        <string>${REPO_ROOT_XML}/scripts/sync-magpie-usage.sh</string>
+        <string>${LAUNCHER_FILE_XML}</string>
     </array>
     <key>WorkingDirectory</key>
     <string>${REPO_ROOT_XML}</string>
@@ -87,5 +97,6 @@ launchctl bootstrap "gui/${UID_NUM}" "$PLIST_FILE"
 launchctl enable "gui/${UID_NUM}/${LABEL}"
 
 printf 'Installed %s\n' "$PLIST_FILE"
+printf 'Launcher: %s\n' "$LAUNCHER_FILE"
 printf 'Schedule: every day at %02d:%02d\n' "$HOUR" "$MINUTE"
 printf 'Log: %s\n' "$LOG_FILE"
