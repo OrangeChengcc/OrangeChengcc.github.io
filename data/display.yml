@@ -1,5 +1,6 @@
 homepage:
   show_experience: true
+  show_token_usage: true
   show_news: false
   show_selected_publications: false
   show_selected_projects: true

@@ -14,6 +14,9 @@
         {{ if and hugo.Data.display.homepage.show_news (gt (len (where .Site.RegularPages "Section" "news")) 0) }}
             {{ partial "widgets/news_card.html" (dict "page" . "limit" hugo.Data.display.homepage.num_news) }}
         {{ end }}
+        {{ if hugo.Data.display.homepage.show_token_usage }}
+            {{ partial "widgets/token_usage_card.html" . }}
+        {{ end }}
         {{ if hugo.Data.display.homepage.show_selected_projects }}
             {{ $projects := where (where .Site.RegularPages "Section" "projects") "Params.selected" true }}
             {{ if eq (len $projects) 0 }}

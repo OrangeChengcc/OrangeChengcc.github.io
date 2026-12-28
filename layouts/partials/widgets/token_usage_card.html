@@ -1,0 +1,52 @@
+<section id="token-usage"
+         class="my-3 token-usage-card bg-white shadow-sm rounded-xl"
+         aria-labelledby="token-usage-title"
+         data-token-usage
+         data-token-usage-src="{{ "data/magpie/heat.json" | relURL }}">
+    <div class="token-usage-header">
+        <div class="token-usage-heading">
+            <h6 id="token-usage-title" class="mb-1">Token Usage</h6>
+            <div class="small text-muted" data-token-usage-range>Last 53 weeks · daily usage</div>
+        </div>
+        <div class="token-usage-tabs" role="group" aria-label="Usage metric">
+            <button type="button" class="token-usage-tab is-active" aria-pressed="true" data-token-usage-metric="tokens">Token</button>
+            <button type="button" class="token-usage-tab" aria-pressed="false" data-token-usage-metric="calls">Requests</button>
+            <button type="button" class="token-usage-tab" aria-pressed="false" data-token-usage-metric="cost">Cost</button>
+        </div>
+    </div>
+    <div class="token-usage-body">
+        <div class="token-usage-chart">
+            <div class="token-usage-weekdays" aria-hidden="true">
+                <span>Mon</span>
+                <span></span>
+                <span>Wed</span>
+                <span></span>
+                <span>Fri</span>
+                <span></span>
+                <span>Sun</span>
+            </div>
+            <div class="token-usage-scroll" data-token-usage-scroll>
+                <div class="token-usage-frame" data-token-usage-frame>
+                    <div class="token-usage-months" data-token-usage-months aria-hidden="true"></div>
+                    <div class="token-usage-grid" data-token-usage-grid role="img" aria-label="Daily usage heatmap for the last 53 weeks"></div>
+                </div>
+            </div>
+        </div>
+        <div class="token-usage-footer">
+            <div class="small text-muted token-usage-note">
+                <span data-token-usage-note>Loading usage data...</span>
+                <span class="token-usage-scroll-note" data-token-usage-scroll-note hidden> · scroll for earlier weeks</span>
+            </div>
+            <div class="token-usage-legend" aria-label="Color scale from less to more usage">
+                <span>Less</span>
+                <span class="token-usage-legend-cell" data-level="0"></span>
+                <span class="token-usage-legend-cell" data-level="1"></span>
+                <span class="token-usage-legend-cell" data-level="2"></span>
+                <span class="token-usage-legend-cell" data-level="3"></span>
+                <span class="token-usage-legend-cell" data-level="4"></span>
+                <span>More</span>
+            </div>
+        </div>
+    </div>
+    <div class="token-usage-tooltip" data-token-usage-tooltip role="tooltip" hidden></div>
+</section>
