@@ -11,7 +11,7 @@ pages:
   enabled: false
 - name: Blog
   url: /blog
-  enabled: false
+  enabled: true
 - name: Showcase
   url: /showcase
   enabled: false
