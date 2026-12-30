@@ -1,4 +1,10 @@
 @charset "utf-8";
+
+html {
+    /* 始终预留滚动条空间，避免有/无滚动条的页面之间居中导航栏左右跳动 */
+    scrollbar-gutter: stable;
+}
+
 body {
     font-family: "Lato", sans-serif;
     font-weight: 400;
