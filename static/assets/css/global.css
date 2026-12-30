@@ -156,3 +156,13 @@ div.lazy {
         transition: none;
     }
 }
+
+@media (min-width: 992px) {
+    .year-list {
+        min-height: calc(100vh + 1rem);
+    }
+
+    .year-list h2[id^="year-"] {
+        scroll-margin-top: 6rem;
+    }
+}

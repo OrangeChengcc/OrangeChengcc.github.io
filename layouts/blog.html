@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $pages := where .Site.RegularPages "Section" "blog" }}
 {{ $years := $pages.ByDate.Reverse.GroupByDate "2006" }}
-<div class="row">
+<div class="row year-list">
     <div class="col-12 col-lg-10">
         {{ range $year := $years }}
         <h2 class="pt-4" id="year-{{ $year.Key }}">{{ $year.Key }}</h2>
