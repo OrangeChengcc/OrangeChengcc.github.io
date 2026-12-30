@@ -12,6 +12,8 @@ pages:
 - name: Blog
   url: /blog
   enabled: true
+- name: Map
+  url: /map
 - name: Showcase
   url: /showcase
   enabled: false

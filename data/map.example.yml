@@ -1,0 +1,10 @@
+# 高德地图配置示例
+#
+# 本地调试二选一：
+#   1. 直接用环境变量：AMAP_KEY=xxx AMAP_SECURITY_CODE=xxx npm run dev
+#   2. 复制本文件为 data/map.yml 并填入真实值（data/map.yml 已被 .gitignore 忽略）
+#
+# 公开部署走 GitHub Actions Secrets：AMAP_KEY / AMAP_SECURITY_CODE。
+# 真实值不要提交进仓库。
+key: ""
+security_code: ""

@@ -25,3 +25,8 @@ enableRobotsTXT = true
 
 [params]
   templateRepository = "https://github.com/luost26/academic-homepage"
+
+[security]
+  [security.funcs]
+    # 允许模板读取 AMAP_* 环境变量（密钥从 CI Secrets 注入时用）
+    getenv = ['^HUGO_', '^CI$', '^AMAP_']

@@ -1,0 +1,200 @@
+/* ===== 地图页：铺满导航栏以下的整个视口 ===== */
+.footer { display: none; }
+
+.map-card {
+    position: fixed;
+    top: 5rem;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: #e9edf2;
+    box-shadow: none;
+    z-index: 0;
+}
+
+#map-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    background: #e9edf2;
+}
+
+/* 回到全国视野 */
+.map-reset-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--theme-border);
+    border-radius: 0.6rem;
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    box-shadow: var(--theme-shadow);
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.map-reset-btn:hover {
+    background: var(--theme-surface-hover);
+}
+.map-reset-btn:focus-visible {
+    outline: 2px solid var(--theme-focus);
+    outline-offset: 2px;
+}
+.map-reset-icon {
+    display: block;
+}
+
+/* 地图上的自定义 pin */
+.amap-pin {
+    width: 14px;
+    height: 14px;
+    background: #e03131;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.amap-cluster {
+    min-width: 32px;
+    height: 36px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: rgba(224, 49, 49, 0.94);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* 信息窗体 */
+.map-info {
+    position: relative;
+    width: 286px;
+    max-width: calc(100vw - 32px);
+    color: var(--theme-text);
+    font-family: inherit;
+}
+.map-info-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--theme-border);
+    border-radius: 0.8rem;
+    background: var(--theme-surface);
+    box-shadow: var(--theme-shadow-strong);
+}
+.map-info-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--theme-border);
+    border-radius: 50%;
+    background: var(--theme-control-bg);
+    color: var(--theme-muted);
+    font: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.map-info-close:hover {
+    background: var(--theme-control-hover);
+    color: var(--theme-text);
+}
+.map-info-close:focus-visible {
+    outline: 2px solid var(--theme-focus);
+    outline-offset: 2px;
+}
+.map-info-body { padding: 14px 16px 15px; }
+.map-info-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-right: 28px;
+}
+.map-info-title {
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.map-info-meta {
+    margin-top: 6px;
+    color: var(--theme-muted);
+    font-size: 0.78rem;
+}
+.map-info-note {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--theme-border-soft);
+    color: var(--theme-muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.map-info-pointer {
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    transform: translateX(-50%) rotate(45deg);
+    border-right: 1px solid var(--theme-border);
+    border-bottom: 1px solid var(--theme-border);
+    background: var(--theme-surface);
+}
+
+/* 加载失败提示 */
+.map-error {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 420px;
+    padding: 20px 24px;
+    background: #fff;
+    border-radius: 0.6rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.6;
+    text-align: center;
+}
+.map-error-detail {
+    display: inline-block;
+    margin-top: 8px;
+    color: #c0392b;
+    font-size: 0.8rem;
+    word-break: break-all;
+}
+
+

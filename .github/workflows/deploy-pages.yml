@@ -27,8 +27,17 @@ jobs:
         with:
           hugo-version: "0.171.2"
           extended: true
+      - name: Check AMap secrets
+        run: |
+          test -n "$AMAP_KEY" && test -n "$AMAP_SECURITY_CODE" || { echo "缺少仓库 Secrets：AMAP_KEY / AMAP_SECURITY_CODE"; exit 1; }
+        env:
+          AMAP_KEY: ${{ secrets.AMAP_KEY }}
+          AMAP_SECURITY_CODE: ${{ secrets.AMAP_SECURITY_CODE }}
       - name: Build
         run: hugo --minify
+        env:
+          AMAP_KEY: ${{ secrets.AMAP_KEY }}
+          AMAP_SECURITY_CODE: ${{ secrets.AMAP_SECURITY_CODE }}
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:

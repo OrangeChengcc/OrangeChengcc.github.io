@@ -1,0 +1,34 @@
+{{ define "main" }}
+<div class="map-card">
+    <div id="map-container"></div>
+    <button type="button" class="map-reset-btn" data-role="map-reset" aria-label="回到全国视野" title="回到全国视野">
+        <svg class="map-reset-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="7"></circle>
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+        </svg>
+    </button>
+</div>
+
+{{- $mapCfg := hugo.Data.map | default dict -}}
+{{- $amapKey := or (os.Getenv "AMAP_KEY") (index $mapCfg "key") | default "" -}}
+{{- $amapSecret := or (os.Getenv "AMAP_SECURITY_CODE") (index $mapCfg "security_code") | default "" -}}
+<script>
+    window._AMapSecurityConfig = { securityJsCode: "{{ $amapSecret }}" };
+</script>
+<script src="https://webapi.amap.com/loader.js"></script>
+<script src="{{ "assets/js/map.js" | relURL }}"></script>
+<script>
+    if (window.FootprintMap) {
+        FootprintMap.init({
+            container: "#map-container",
+            key: "{{ $amapKey }}",
+            starPlaces: {{ hugo.Data.star_places | jsonify | safeJS }}
+        });
+    }
+</script>
+{{ end }}
+
