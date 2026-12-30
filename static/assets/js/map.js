@@ -167,7 +167,7 @@
       gridSize: 56,
       maxZoom: 15,
       averageCenter: true,
-      clusterByZoomChange: true,
+      clusterByZoomChange: false,
       renderClusterMarker: function (context) {
         var marker = context.marker;
         var size = clusterMarkerSize(context.count);
