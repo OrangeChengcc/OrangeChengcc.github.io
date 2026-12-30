@@ -3,6 +3,12 @@
 
   var DEFAULT_MAP_STYLE = "amap://styles/86542cfa567b2775c8e02347560c2abb";
   var DEFAULT_VIEW = { zoom: 4, center: [105.0, 35.0] };
+  var REGION_STYLE = {
+    fillColor: "#339af0",
+    fillOpacity: 0.28,
+    strokeColor: "#1971c2",
+    strokeOpacity: 0.7
+  };
 
   function escapeHtml(value) {
     return String(value == null ? "" : value)
@@ -80,6 +86,45 @@
     });
 
     return { open: open, close: close };
+  }
+
+  /* ---------- 到访城市填充层 ---------- */
+
+  function createRegionLayer(AMap, map, geoUrl) {
+    if (!geoUrl || typeof global.fetch !== "function") {
+      return;
+    }
+
+    global.fetch(geoUrl)
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (geo) {
+        if (!geo || !geo.features) {
+          return;
+        }
+        var polygons = [];
+        geo.features.forEach(function (feature) {
+          var geom = feature.geometry || {};
+          var parts = geom.type === "Polygon" ? [geom.coordinates]
+            : geom.type === "MultiPolygon" ? geom.coordinates : [];
+          parts.forEach(function (rings) {
+            polygons.push(new AMap.Polygon({
+              path: rings,
+              fillColor: REGION_STYLE.fillColor,
+              fillOpacity: REGION_STYLE.fillOpacity,
+              strokeColor: REGION_STYLE.strokeColor,
+              strokeOpacity: REGION_STYLE.strokeOpacity,
+              strokeWeight: 1.4,
+              zIndex: 10,
+              bubble: true,
+              clickable: false
+            }));
+          });
+        });
+        if (polygons.length) {
+          map.add(polygons);
+        }
+      })
+      .catch(function () {});
   }
 
   /* ---------- Star 聚合层 ---------- */
@@ -235,6 +280,7 @@
 
     var infoCard = createInfoCard(AMap, map);
 
+    createRegionLayer(AMap, map, config.geoUrl);
     createStarLayer(AMap, map, places, {
       onSelect: function (place) {
         infoCard.open(place);
@@ -317,6 +363,6 @@
     }
   }
 
-  // 显式入口：由模板调用 FootprintMap.init({ container, key, starPlaces })
+  // 显式入口：由模板调用 FootprintMap.init({ container, key, geoUrl, starPlaces })
   global.FootprintMap = { init: init };
 })(window);

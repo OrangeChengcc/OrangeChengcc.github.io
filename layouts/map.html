@@ -26,6 +26,7 @@
         FootprintMap.init({
             container: "#map-container",
             key: "{{ $amapKey }}",
+            geoUrl: "{{ "assets/geo/visited-cities.json" | relURL }}",
             starPlaces: {{ hugo.Data.star_places | jsonify | safeJS }}
         });
     }
