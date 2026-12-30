@@ -133,6 +133,12 @@
     return lng.toFixed(6) + "," + lat.toFixed(6);
   }
 
+  function clusterMarkerSize(count) {
+    var safeCount = Math.max(1, Number(count) || 1);
+    var scaled = 26 + Math.round(7 * Math.log(safeCount) / Math.LN10);
+    return Math.max(28, Math.min(38, scaled));
+  }
+
   function createStarLayer(AMap, map, places, handlers) {
     if (!places.length) {
       return;
@@ -164,7 +170,7 @@
       clusterByZoomChange: true,
       renderClusterMarker: function (context) {
         var marker = context.marker;
-        var size = Math.min(58, 32 + context.count);
+        var size = clusterMarkerSize(context.count);
         marker.setContent(
           '<div class="amap-cluster" style="width:' + size + "px;height:" + size + 'px">' +
             context.count +

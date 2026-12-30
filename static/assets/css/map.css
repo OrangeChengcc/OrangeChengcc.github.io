@@ -71,15 +71,13 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 .amap-cluster {
-    min-width: 32px;
-    height: 36px;
-    padding: 0 8px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
     border: 2px solid #fff;
-    border-radius: 999px;
+    border-radius: 50%;
     background: rgba(224, 49, 49, 0.94);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
     color: #fff;
