@@ -4,7 +4,7 @@
     --tu-label-width: 28px;
     --tu-label-gap: 8px;
     --tu-months-height: 20px;
-    --tu-level-0: #edf0f4;
+    --tu-level-0: #ebedf0;
     --tu-level-1: #dbe8ff;
     --tu-level-2: #b3cdfc;
     --tu-level-3: #84aaf3;
@@ -17,11 +17,11 @@
 }
 
 :root[data-theme="dark"] .token-usage-card {
-    --tu-level-0: #252831;
+    --tu-level-0: #21262d;
     --tu-level-1: #233b63;
     --tu-level-2: #2f5ea8;
     --tu-level-3: #4a82db;
-    --tu-level-4: #82b4ff;
+    --tu-level-4: #7ab7ff;
     --tu-active-bg: #7ab7ff;
     --tu-active-text: #0b1220;
     --tu-tooltip-bg: #f5f5f7;
@@ -212,10 +212,20 @@
 .token-usage-legend {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
     margin-left: auto;
     color: var(--theme-muted);
-    font-size: 10px;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.token-usage-legend > span:first-child {
+    margin-right: 4px;
+}
+
+.token-usage-legend > span:last-child {
+    margin-left: 4px;
 }
 
 .token-usage-legend-cell {
