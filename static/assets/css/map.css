@@ -17,6 +17,11 @@
     z-index: 0;
 }
 
+:root[data-theme="dark"] .map-card,
+:root[data-theme="dark"] #map-container {
+    background: var(--theme-bg);
+}
+
 #map-container {
     position: absolute;
     top: 0;
@@ -179,18 +184,19 @@
     transform: translate(-50%, -50%);
     max-width: 420px;
     padding: 20px 24px;
-    background: #fff;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-surface);
     border-radius: 0.6rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--theme-shadow-strong);
     font-size: 0.9rem;
-    color: #444;
+    color: var(--theme-text);
     line-height: 1.6;
     text-align: center;
 }
 .map-error-detail {
     display: inline-block;
     margin-top: 8px;
-    color: #c0392b;
+    color: var(--syntax-keyword);
     font-size: 0.8rem;
     word-break: break-all;
 }

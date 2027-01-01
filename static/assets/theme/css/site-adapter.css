@@ -33,6 +33,16 @@ a:hover {
     color: var(--theme-text) !important;
 }
 
+mark {
+    background-color: var(--theme-mark-bg);
+    color: var(--theme-mark-text);
+}
+
+a.text-dark:hover,
+a.text-dark:focus {
+    color: var(--theme-text) !important;
+}
+
 .card {
     border-color: var(--theme-border);
     background-color: var(--theme-surface);
@@ -71,6 +81,10 @@ hr {
     color: var(--theme-text);
 }
 
+:root[data-theme="dark"] .badge-success {
+    background-color: #1e7e34;
+}
+
 .nav-pills .nav-link {
     color: var(--theme-muted);
 }
@@ -84,7 +98,7 @@ hr {
 .nav-pills .nav-link.active,
 .nav-pills .show > .nav-link {
     background-color: var(--theme-link);
-    color: #ffffff;
+    color: var(--theme-on-link);
 }
 
 .site-navbar {
@@ -224,6 +238,7 @@ pre[class*="language-"] code {
 .chroma .il,
 .chroma .mo,
 .token.boolean,
+.token.constant,
 .token.number {
     color: var(--syntax-constant);
 }
@@ -283,6 +298,12 @@ pre[class*="language-"] code {
     color: var(--syntax-string);
 }
 
+.language-css .token.string,
+.style .token.string {
+    background: transparent;
+    color: var(--syntax-string);
+}
+
 .chroma .o,
 .chroma .ow,
 .chroma .or,
@@ -328,6 +349,10 @@ pre[class*="language-"] code {
 
 [data-theme="dark"] .row > .w-100[style*="background-color"] {
     background-color: var(--theme-surface) !important;
+}
+
+[data-theme="dark"] .card-img-overlay[style*="background"] {
+    background-color: rgba(21, 22, 26, 0.88) !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {

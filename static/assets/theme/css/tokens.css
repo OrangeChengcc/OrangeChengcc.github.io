@@ -10,9 +10,12 @@
     --theme-border-soft: #e9ecef;
     --theme-link: #007bff;
     --theme-link-hover: #0056b3;
+    --theme-on-link: #ffffff;
     --theme-navbar-bg: rgba(255, 255, 255, 0.76);
     --theme-control-bg: #f0f2f5;
     --theme-control-hover: #e4e7eb;
+    --theme-mark-bg: #fcf8e3;
+    --theme-mark-text: #212529;
     --theme-code-bg: #f6f8fa;
     --theme-code-text: #24292f;
     --theme-code-border: #e5e7eb;
@@ -48,9 +51,12 @@
     --theme-border-soft: #25272d;
     --theme-link: #7ab7ff;
     --theme-link-hover: #a8ceff;
+    --theme-on-link: #0b1220;
     --theme-navbar-bg: rgba(11, 12, 14, 0.82);
     --theme-control-bg: #1d1e23;
     --theme-control-hover: #2a2c32;
+    --theme-mark-bg: #4a3d1f;
+    --theme-mark-text: #ffe58f;
     --theme-code-bg: #101216;
     --theme-code-text: #e6edf3;
     --theme-code-border: #30363d;
