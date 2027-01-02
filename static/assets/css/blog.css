@@ -187,6 +187,10 @@ h1, h2, h3, h4, h5, h6,
     min-width: 0;
 }
 
+.blog-main h1.display-4 {
+    overflow-wrap: anywhere;
+}
+
 .blog-toc-sidebar {
     flex: 0 0 auto;
     width: clamp(160px, 18vw, 360px);
@@ -254,6 +258,30 @@ h1, h2, h3, h4, h5, h6,
 
 .blog-toc-list .toc-h4 {
     padding-left: 1.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .blog-main h1.display-4 {
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+        line-height: 1.15;
+    }
+
+    .blog-content h1,
+    .blog-content h2,
+    .blog-content h3,
+    .blog-content h4,
+    .blog-content h5,
+    .blog-content h6,
+    .blog-content :not(pre) > code {
+        overflow-wrap: anywhere;
+    }
+
+    .blog-content table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
 }
 
 /* Hide TOC scrollbar */
